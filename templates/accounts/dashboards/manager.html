@@ -1,0 +1,17 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Manager Dashboard{% endblock %}
+
+{% block content %}
+<section class="content-shell">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Team oversight</p>
+            <h1>Manager Dashboard</h1>
+        </div>
+        <span class="status-pill">{{ user.department|default:"No department" }}</span>
+    </div>
+    {% include 'accounts/partials/metrics.html' %}
+    {% include 'accounts/partials/recent_users.html' %}
+</section>
+{% endblock %}

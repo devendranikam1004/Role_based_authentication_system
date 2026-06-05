@@ -1,0 +1,25 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Staff Dashboard{% endblock %}
+
+{% block content %}
+<section class="content-shell">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Work hub</p>
+            <h1>Staff Dashboard</h1>
+        </div>
+        <span class="status-pill">{{ user.employee_id|default:"Employee ID pending" }}</span>
+    </div>
+    <div class="info-grid">
+        <article class="info-card">
+            <h2>Verification</h2>
+            <p>{{ user.is_verified|yesno:"Your account is verified.,Your account is waiting for admin verification." }}</p>
+        </article>
+        <article class="info-card">
+            <h2>Department</h2>
+            <p>{{ user.department|default:"No department assigned yet." }}</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

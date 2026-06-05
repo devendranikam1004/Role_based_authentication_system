@@ -1,0 +1,24 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Smart Role Auth{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Smart role-based authentication</p>
+        <h1>Access that routes every user to the right workspace.</h1>
+        <p class="lead">A polished Django authentication system with automatic customer onboarding, guarded internal roles, verification status, role dashboards, and admin-only user oversight.</p>
+        <div class="actions">
+            <a class="primary" href="{% url 'signup' %}">Start securely</a>
+            <a class="secondary" href="{% url 'login' %}">Login</a>
+        </div>
+    </div>
+    <div class="feature-panel access-map">
+        <h2>Access lanes</h2>
+        <div class="lane"><strong>Admin</strong><span>Full control center</span></div>
+        <div class="lane"><strong>Manager</strong><span>Team oversight</span></div>
+        <div class="lane"><strong>Staff</strong><span>Work hub</span></div>
+        <div class="lane"><strong>Customer</strong><span>Self-service portal</span></div>
+    </div>
+</section>
+{% endblock %}

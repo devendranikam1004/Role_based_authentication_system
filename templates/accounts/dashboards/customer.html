@@ -1,0 +1,26 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Customer Dashboard{% endblock %}
+
+{% block content %}
+<section class="content-shell">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Customer area</p>
+            <h1>Customer Dashboard</h1>
+            <p class="muted">Your account is routed through the self-service lane.</p>
+        </div>
+        <a class="secondary" href="{% url 'profile' %}">Update profile</a>
+    </div>
+    <div class="info-grid">
+        <article class="info-card">
+            <h2>Account status</h2>
+            <p>{{ user.is_verified|yesno:"Verified,Pending verification" }}</p>
+        </article>
+        <article class="info-card">
+            <h2>Contact</h2>
+            <p>{{ user.email }}</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

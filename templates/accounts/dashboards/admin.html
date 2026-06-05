@@ -1,0 +1,28 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<section class="content-shell">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Admin control center</p>
+            <h1>Admin Dashboard</h1>
+            <p class="muted">Monitor role distribution, verification, and privileged access from one place.</p>
+        </div>
+        <a class="primary" href="{% url 'user_management' %}">Manage users</a>
+    </div>
+    {% include 'accounts/partials/metrics.html' %}
+    <div class="info-grid">
+        <article class="info-card">
+            <h2>Internal access</h2>
+            <p>{{ metrics.internal_users }} privileged accounts currently route to admin, manager, or staff workspaces.</p>
+        </article>
+        <article class="info-card">
+            <h2>Verification queue</h2>
+            <p>{{ metrics.pending_users }} account{{ metrics.pending_users|pluralize }} waiting for review.</p>
+        </article>
+    </div>
+    {% include 'accounts/partials/recent_users.html' %}
+</section>
+{% endblock %}

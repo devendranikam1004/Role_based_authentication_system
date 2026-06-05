@@ -1,0 +1,30 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Create Account{% endblock %}
+
+{% block content %}
+<section class="auth-shell wide">
+    <form class="form-card grid-form" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-heading">
+            <p class="eyebrow">Smart onboarding</p>
+            <h1>Create account</h1>
+            <p class="muted">Choose the access lane that matches your account. Your dashboard will adapt to the selected role after signup.</p>
+        </div>
+        {% include 'accounts/partials/form_errors.html' %}
+        {% for field in form %}
+            <div class="field {% if field.name == 'address' %}span-2{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <small>{{ field.help_text }}</small>
+                {% endif %}
+                {% for error in field.errors %}
+                    <small class="error">{{ error }}</small>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <button class="primary full span-2" type="submit">Create account</button>
+    </form>
+</section>
+{% endblock %}
